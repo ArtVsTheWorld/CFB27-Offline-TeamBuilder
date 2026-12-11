@@ -1,10 +1,10 @@
 # Offline TeamBuilder 2.4.15 for Football Mod Manager
 
-Tested with Football Mod Manager (FMM) 0.1.726 and 0.1.736 and College Football 27 build 4343401.
+Tested with Football Mod Manager (FMM) 0.1.726, 0.1.736, and 0.1.739 and College Football 27 build 4343401.
 
 ## Install or update
 
-1. Close the game and FMM. Unzip the TeamBuilder download.
+1. Close the game, FMM, and any MMC Mod Manager window running TeamBuilder. Unzip the TeamBuilder download.
 2. Open the folder where `FootballModManager.exe` is. Open its `Plugins` folder, or create one if it’s missing.
 3. In the download, open `Plugins` and copy the whole `OfflineTeamBuilder` folder into FMM’s `Plugins` folder. If Windows asks to replace files, choose **Replace**. The DLL and `plugin.json` go together in that folder.
 4. Open FMM and click **Add Mods**. Pick `OfflineTeamBuilder-2.4.15.mod` and turn it on in your pack. Disable the previous version of the base TeamBuilder mod in this pack.

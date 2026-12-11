@@ -8,7 +8,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using FootballEditor.Plugins;
 using FootballEditor.Services;
 using FootballEditor.Services.Mods.Packages;
 using FootballEditor.Services.TypeInfo;
@@ -27,8 +26,7 @@ internal static class FmmSharedUiRefresh
 
     internal static void OnManagerStartup()
     {
-        if (!string.Equals(Path.GetFileName(Environment.ProcessPath), "FootballModManager.exe", StringComparison.OrdinalIgnoreCase) ||
-            !FmmArtworkRefresh.SupportsManagerVersion())
+        if (!string.Equals(Path.GetFileName(Environment.ProcessPath), "FootballModManager.exe", StringComparison.OrdinalIgnoreCase))
             return;
         string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Ace",
             "OfflineTeamBuilder", "FmmSharedUi");

@@ -1,6 +1,6 @@
 # Offline TeamBuilder 2.4.15 source
 
-The FMM source archive contains the FMM adapter for 0.1.726 and 0.1.736, the detached host and native helper source for game build 4343401, the artwork templates, and the editable base mod project.
+The FMM source archive contains the FMM adapter for 0.1.726, 0.1.736, and 0.1.739, the detached host and native helper source for game build 4343401, the artwork templates, and the editable base mod project.
 
 ## Build the FMM adapter
 

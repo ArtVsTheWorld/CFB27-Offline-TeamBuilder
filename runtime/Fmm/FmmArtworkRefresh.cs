@@ -24,8 +24,6 @@ internal static class FmmArtworkRefresh
     internal const string BaseFileName = "OfflineTeamBuilder-" + PluginIdentity.Version + ".mod";
     private const string BaseHash = "13E8B1BB5459D578223738950E7655455BDA6E91F01371FA4405D6DB15F23DB2";
     private const string BaseTitle = "Offline TeamBuilder";
-    internal static bool SupportsManagerVersion() =>
-        PluginApi.HostVersion.ToString(3) is "0.1.726" or "0.1.736";
     private sealed record State(string InputSha, string PackageSha, string PreviousSha, string Path, string Branding = null);
 
     internal static void OnManagerStartup()
@@ -42,16 +40,11 @@ internal static class FmmArtworkRefresh
         string message;
         try
         {
-            if (!SupportsManagerVersion())
-                throw new InvalidOperationException("Startup artwork refresh is verified for FMM 0.1.726 and 0.1.736.");
-
             var settings = new EditorSettingsStore(EditorSettingsStore.DefaultPath).Load();
             if (!settings.GameDirectories.TryGetValue(GameId, out string game))
                 return; // FMM has not opened this game yet.
 
             string converter = Path.Combine(AppContext.BaseDirectory, "Plugins", "FrostyConverter", "FootballEditor.FrostyConverter.dll");
-            if (AssemblyName.GetAssemblyName(converter).Version?.ToString(3) != PluginApi.HostVersion.ToString(3))
-                throw new InvalidOperationException("FMM and its converter are from different builds. Close all FMM windows and reopen FMM.");
             string plugin = typeof(FbaeRuntimePlugin).Assembly.Location;
             using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(3));
             message = Task.Run(() => RefreshAsync(data, ModLibrary.DefaultRoot, game, converter, plugin,
