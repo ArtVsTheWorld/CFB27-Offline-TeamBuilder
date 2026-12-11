@@ -6,33 +6,28 @@ pregame artwork per school.
 
 ## Download
 
-[Offline TeamBuilder 2.4.14](https://github.com/ArtVsTheWorld/CFB27-Offline-TeamBuilder/releases/tag/v2.4.14)
-targets the November 19, 2026 game update. The player ZIP includes one runtime
-DLL and two separate MMC mods.
+[Offline TeamBuilder 2.4.15](https://github.com/ArtVsTheWorld/CFB27-Offline-TeamBuilder/releases/tag/v2.4.15)
+supports College Football 27 build 4343401 through Football Mod Manager 0.1.726 and 0.1.736.
+The FMM player ZIP includes the manager plugin, the base mod and the artwork guide.
 
-1. Close the game and MMC, then replace the runtime DLL in MMC's Plugins
-   folder. Move older TeamBuilder DLLs and the standalone Shared UI launcher
-   out of Plugins.
-2. Import and enable the included `OfflineTeamBuilder.fbmod`.
-3. Import `TeamBuilderSharedUi.fbmod` if you use AIO Dynasty or another Dynasty
-   mod that needs Shared UI compatibility. Put **Offline TeamBuilder Shared UI
-   (Automatic)** above the base TeamBuilder mod and any mod that edits the same
-   Dynasty hub or new Dynasty menus. Unrelated mods can sit above it. Disable
-   the old static TeamBuilder UI patch for the same mod.
-4. Launch through MMC and keep it open until the runtime reports **Ready**.
+1. Close the game and FMM. Copy the included `Plugins/OfflineTeamBuilder`
+   folder into FMM's `Plugins` folder. Replace the DLL and `plugin.json` together.
+2. Use **Add Mods** to import and enable `OfflineTeamBuilder-2.4.15.mod`.
+   Disable any previous TeamBuilder base mod in the same pack.
+3. Reopen FMM after changing your pack or artwork. Launch with mods and load
+   your offline Dynasty.
 
-[Full install instructions](runtime/USER-README.txt) ·
+[Full install instructions](runtime/Fmm/USER-README.md) ·
 [Illustrated artwork guide](dist/v2.4.14/Offline-TeamBuilder-Custom-Artwork-Guide.pdf) ·
-[2.4.14 changes](CHANGELOG.md) ·
-[2.1.7 and its historical compatibility patches](https://github.com/ArtVsTheWorld/CFB27-Offline-TeamBuilder/releases/tag/v2.1.7)
+[2.4.14 and earlier downloads](https://github.com/ArtVsTheWorld/CFB27-Offline-TeamBuilder/releases)
 
 ## Support and development
 
 Open `%LOCALAPPDATA%\Ace\OfflineTeamBuilder` for `status.txt` and
-`runtime.log`. `SharedUi\launch.log` records the companion result, and
-`ArtworkCache\prepare-result.json` lists the artwork that was prepared.
+`runtime.log`. Check `FmmSharedUi\status.txt` for compatibility and
+`FmmArtwork\status.txt` for artwork preparation.
 
-[Build from source](BUILDING.md) ·
+[Build the FMM plugin from source](runtime/Fmm/README.md) ·
 [Collect local support logs](runtime/collect-diagnostics.ps1) ·
 [Credits and notices](CREDITS.md)
 

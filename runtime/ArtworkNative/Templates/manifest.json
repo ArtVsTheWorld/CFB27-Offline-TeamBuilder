@@ -1,6 +1,6 @@
 {
-  "head": 4340124,
-  "contentHash": "7d113ad1a418dd1bd2c740648ffeca81f4c7e226",
+  "head": 4343401,
+  "contentHash": "06ccbc5bec5f8df59c2f28b6afb5c0831ee065df",
   "maximumTeams": 16,
   "kinds": {
     "tbak": {
@@ -1031,7 +1031,7 @@
     "collectors": [
       {
         "name": "ContentShared/global/RtamStorages/Presentation_Common",
-        "guid": "aa482f78-aa24-dbac-4547-5cd46672e895"
+        "guid": "1df9fe8e-c1c9-71ff-f76a-ff072b852a0d"
       }
     ],
     "names": [
@@ -1781,11 +1781,11 @@
       "collectors": [
         {
           "name": "ContentShared/global/RtamStorages/Presentation_Common",
-          "guid": "aa482f78-aa24-dbac-4547-5cd46672e895"
+          "guid": "1df9fe8e-c1c9-71ff-f76a-ff072b852a0d"
         },
         {
           "name": "UISharedData/global/RtamStorages/UIPreload/uipreload_scriptpod",
-          "guid": "1582747e-3d45-6d77-cf70-ba6698b3d4cd"
+          "guid": "eee03c5d-4c13-aee1-0b0a-59357d961b4d"
         }
       ],
       "names": [
@@ -2234,15 +2234,15 @@
       "collectors": [
         {
           "name": "ContentShared/global/RtamStorages/Presentation_Common",
-          "guid": "aa482f78-aa24-dbac-4547-5cd46672e895"
+          "guid": "1df9fe8e-c1c9-71ff-f76a-ff072b852a0d"
         },
         {
           "name": "UISharedData/global/RtamStorages/UIPreload/uipreload_playnow",
-          "guid": "a175ef70-d5c6-8baa-92d3-8fb1e862d4c9"
+          "guid": "bc1a1bb9-70de-0249-88a0-1d3f65c948d1"
         },
         {
           "name": "UISharedData/global/RtamStorages/UIPreload/uipreload_scriptpod",
-          "guid": "1582747e-3d45-6d77-cf70-ba6698b3d4cd"
+          "guid": "eee03c5d-4c13-aee1-0b0a-59357d961b4d"
         }
       ],
       "names": [
@@ -2695,11 +2695,11 @@
       "collectors": [
         {
           "name": "ContentShared/global/RtamStorages/Presentation_Common",
-          "guid": "aa482f78-aa24-dbac-4547-5cd46672e895"
+          "guid": "1df9fe8e-c1c9-71ff-f76a-ff072b852a0d"
         },
         {
           "name": "UISharedData/global/RtamStorages/UIPreload/uipreload_frontend",
-          "guid": "5bf0f76a-950c-be51-e814-750e78e321a9"
+          "guid": "d08fc137-b076-bbe8-9581-7096a77e8895"
         }
       ],
       "names": [

@@ -1,8 +1,8 @@
 {
-  "registryEntries": 14,
-  "file": "OfflineTeamBuilderNative.dll",
-  "statusSize": 128,
   "abi": 1,
+  "registryEntries": 14,
+  "statusSize": 128,
   "statusMagic": 1330922055,
-  "sha256": "faa41c7f49e432bf8814ff49d5a20079fd3c3a93a0732fbca1af18deec7d7716"
+  "file": "OfflineTeamBuilderNative.dll",
+  "sha256": "6364a6cd05d1e2e8b78e97508c7ad004b7c5fdef87e9ecaaa8389d9597081275"
 }

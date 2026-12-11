@@ -118,20 +118,20 @@ static void Stats(FILE* file) {
     fputc('\n',file);
 }
 static void ConfigureSpecs() {
-    specs[0] = {"Add",0x1275520,PrefixAdd,sizeof(PrefixAdd),reinterpret_cast<void*>(&HookAdd),-1,0x00,nullptr,nullptr,{},false};
-    specs[1] = {"Alias",0x1275780,PrefixAlias,sizeof(PrefixAlias),reinterpret_cast<void*>(&HookAlias),-1,0x00,nullptr,nullptr,{},false};
-    specs[2] = {"Ready",0x1275880,PrefixReady,sizeof(PrefixReady),reinterpret_cast<void*>(&HookReady),-1,0x00,nullptr,nullptr,{},false};
-    specs[3] = {"Initialize",0x1275960,PrefixInitialize,sizeof(PrefixInitialize),reinterpret_cast<void*>(&HookInitialize),6,0x1b,nullptr,nullptr,{},false};
-    specs[4] = {"Destroy",0x1275a10,PrefixDestroy,sizeof(PrefixDestroy),reinterpret_cast<void*>(&HookDestroy),6,0x3b,nullptr,nullptr,{},false};
-    specs[5] = {"FindInGroup",0x1275ac0,PrefixFindInGroup,sizeof(PrefixFindInGroup),reinterpret_cast<void*>(&HookFindInGroup),-1,0x00,nullptr,nullptr,{},false};
-    specs[6] = {"FindByName",0x1275c50,PrefixFindByName,sizeof(PrefixFindByName),reinterpret_cast<void*>(&HookFindByName),-1,0x00,nullptr,nullptr,{},false};
-    specs[7] = {"FindByGuid",0x1275e50,PrefixFindByGuid,sizeof(PrefixFindByGuid),reinterpret_cast<void*>(&HookFindByGuid),-1,0x00,nullptr,nullptr,{},false};
-    specs[8] = {"ClearGroup",0x1275fa0,PrefixClearGroup,sizeof(PrefixClearGroup),reinterpret_cast<void*>(&HookClearGroup),6,0x03,nullptr,nullptr,{},false};
-    specs[9] = {"Remove",0x12760a0,PrefixRemove,sizeof(PrefixRemove),reinterpret_cast<void*>(&HookRemove),-1,0x00,nullptr,nullptr,{},false};
-    specs[10] = {"ClearAll",0x12761d0,PrefixClearAll,sizeof(PrefixClearAll),reinterpret_cast<void*>(&HookClearAll),6,0x1b,nullptr,nullptr,{},false};
-    specs[11] = {"Event",0x1276f70,PrefixEvent,sizeof(PrefixEvent),reinterpret_cast<void*>(&HookEvent),-1,0x00,nullptr,nullptr,{},false};
-    specs[12] = {"ClearAliases",0x1275940,PrefixClearAliases,sizeof(PrefixClearAliases),reinterpret_cast<void*>(&HookClearAliases),0,0x03,nullptr,nullptr,{},false};
-    specs[13] = {"ResidentMaintenance",0x3177ce0,PrefixResidentMaintenance,sizeof(PrefixResidentMaintenance),reinterpret_cast<void*>(&HookResidentMaintenance),-1,0x00,nullptr,nullptr,{},false};
+    specs[0] = {"Add",0x1278e30,PrefixAdd,sizeof(PrefixAdd),reinterpret_cast<void*>(&HookAdd),-1,0x00,nullptr,nullptr,{},false};
+    specs[1] = {"Alias",0x1279090,PrefixAlias,sizeof(PrefixAlias),reinterpret_cast<void*>(&HookAlias),-1,0x00,nullptr,nullptr,{},false};
+    specs[2] = {"Ready",0x1279190,PrefixReady,sizeof(PrefixReady),reinterpret_cast<void*>(&HookReady),-1,0x00,nullptr,nullptr,{},false};
+    specs[3] = {"Initialize",0x1279270,PrefixInitialize,sizeof(PrefixInitialize),reinterpret_cast<void*>(&HookInitialize),6,0x1b,nullptr,nullptr,{},false};
+    specs[4] = {"Destroy",0x1279320,PrefixDestroy,sizeof(PrefixDestroy),reinterpret_cast<void*>(&HookDestroy),6,0x3b,nullptr,nullptr,{},false};
+    specs[5] = {"FindInGroup",0x12793d0,PrefixFindInGroup,sizeof(PrefixFindInGroup),reinterpret_cast<void*>(&HookFindInGroup),-1,0x00,nullptr,nullptr,{},false};
+    specs[6] = {"FindByName",0x1279560,PrefixFindByName,sizeof(PrefixFindByName),reinterpret_cast<void*>(&HookFindByName),-1,0x00,nullptr,nullptr,{},false};
+    specs[7] = {"FindByGuid",0x1279760,PrefixFindByGuid,sizeof(PrefixFindByGuid),reinterpret_cast<void*>(&HookFindByGuid),-1,0x00,nullptr,nullptr,{},false};
+    specs[8] = {"ClearGroup",0x12798b0,PrefixClearGroup,sizeof(PrefixClearGroup),reinterpret_cast<void*>(&HookClearGroup),6,0x03,nullptr,nullptr,{},false};
+    specs[9] = {"Remove",0x12799b0,PrefixRemove,sizeof(PrefixRemove),reinterpret_cast<void*>(&HookRemove),-1,0x00,nullptr,nullptr,{},false};
+    specs[10] = {"ClearAll",0x1279ae0,PrefixClearAll,sizeof(PrefixClearAll),reinterpret_cast<void*>(&HookClearAll),6,0x1b,nullptr,nullptr,{},false};
+    specs[11] = {"Event",0x127a880,PrefixEvent,sizeof(PrefixEvent),reinterpret_cast<void*>(&HookEvent),-1,0x00,nullptr,nullptr,{},false};
+    specs[12] = {"ClearAliases",0x1279250,PrefixClearAliases,sizeof(PrefixClearAliases),reinterpret_cast<void*>(&HookClearAliases),0,0x03,nullptr,nullptr,{},false};
+    specs[13] = {"ResidentMaintenance",0x317a810,PrefixResidentMaintenance,sizeof(PrefixResidentMaintenance),reinterpret_cast<void*>(&HookResidentMaintenance),-1,0x00,nullptr,nullptr,{},false};
 }
 static bool ContractsReady(uintptr_t base) {
     ConfigureSpecs();

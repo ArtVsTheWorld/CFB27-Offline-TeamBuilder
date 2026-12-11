@@ -1,0 +1,8 @@
+{
+  "id": "OfflineTeamBuilder",
+  "name": "Offline TeamBuilder",
+  "version": "2.4.15",
+  "description": "Refreshes TeamBuilder artwork when FMM opens and starts the Offline TeamBuilder 2.4.15 runtime.",
+  "author": "JDHalfRack / Ace / Timberline Tex",
+  "manager": ["OfflineTeamBuilderRuntime.dll"]
+}

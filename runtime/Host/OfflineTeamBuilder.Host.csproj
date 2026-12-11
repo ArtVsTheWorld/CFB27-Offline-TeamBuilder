@@ -3,7 +3,7 @@
 <ItemGroup>
 <Compile Include="../src/**/*.cs" Exclude="../src/RuntimeAction.cs;../src/AssemblyInfo.cs;../src/DetachedHostLauncher.cs;../src/ArtworkPreparation.cs;../src/Engine/LegacyLaunchAction.cs;../src/SharedUi/**/*.cs" />
 <Compile Include="HostAssemblyInfo.cs;Program.cs" />
-<EmbeddedResource Include="../Profiles/cfb27-2026-11-19.json" LogicalName="OfflineTeamBuilderRuntime.Profile.json" />
+<EmbeddedResource Include="../Profiles/cfb27-2026-12-11.json" LogicalName="OfflineTeamBuilderRuntime.Profile.json" />
 <EmbeddedResource Include="../Native/native-helper-manifest.json" LogicalName="OfflineTeamBuilderRuntime.NativeManifest.json" />
 <EmbeddedResource Include="../Native/bin/Release/OfflineTeamBuilderNative.dll" LogicalName="OfflineTeamBuilderRuntime.NativePayload.dll" />
 <EmbeddedResource Include="../ArtworkNative/templates.zip" LogicalName="OfflineTeamBuilderRuntime.ArtworkTemplates.zip" />
