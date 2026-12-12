@@ -1,3 +1,10 @@
+# Offline TeamBuilder 2.4.15 for Football Mod Manager
+
+- Support College Football 27 build 4343401 and update the base mod for the title update.
+- Wait for the game to open FMM's generated files so an EA prompt can delay launch without losing TeamBuilder.
+- Keep the active pack's menu edits when generating Shared UI, including AIO Dynasty 1.5.4's Recruiting and Program Points screens.
+- Run automatic artwork and Shared UI preparation without a Football Mod Manager version gate.
+
 # Offline TeamBuilder 2.4.14
 
 Shared UI works below unrelated mods. When a higher-priority mod edits the

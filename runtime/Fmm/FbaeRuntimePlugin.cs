@@ -58,7 +58,7 @@ public sealed class FbaeRuntimePlugin : IModManagerPlugin, IModManagerGameLaunch
             LogLaunch($"FMM_STARTED starterPid={starterPid}");
             try
             {
-                await TrackLaunch(launch.ExecutablePath, launch.StartUtc, starterPid, TimeSpan.FromSeconds(30),
+                await TrackLaunch(launch.ExecutablePath, launch.ModRoot, launch.StartUtc, starterPid,
                     () => Volatile.Read(ref launchGeneration) == launch.Generation, StartGameHost, LogLaunch);
             }
             catch (Exception error)
@@ -68,63 +68,63 @@ public sealed class FbaeRuntimePlugin : IModManagerPlugin, IModManagerGameLaunch
         });
     }
 
-    internal static async Task TrackLaunch(string executablePath, DateTime startUtc, int starterPid, TimeSpan timeout,
+    internal static async Task TrackLaunch(string executablePath, string modRoot, DateTime startUtc, int starterPid,
         Func<bool> isCurrentLaunch, Action<int, long> startHost, Action<string> log)
     {
-        // EA can replace the first process with a new instance of the same game executable.
-        var attempted = new HashSet<(int Pid, long StartTicks)>();
-        var watch = Stopwatch.StartNew();
-        string processName = Path.GetFileNameWithoutExtension(executablePath);
-        Process attached = null;
-        try
+        // EA can exit the first process and pause before starting the actual game.
+        using var modFiles = FmmModFolderUse.Open(executablePath, modRoot);
+        if (modFiles == null)
         {
-            while (isCurrentLaunch() && watch.Elapsed < timeout)
+            log($"FMM_MOD_FILES_MISSING starterPid={starterPid}; no generated CAS files in the launch mod folder");
+            return;
+        }
+
+        string processName = Path.GetFileNameWithoutExtension(executablePath);
+        log($"FMM_WAITING_FOR_MOD_FILES starterPid={starterPid}");
+        while (isCurrentLaunch())
+        {
+            if (!modFiles.IsCurrentBuild())
             {
-                if (attached != null && attached.HasExited)
-                {
-                    log($"FMM_GAME_EXITED pid={attached.Id}; looking for a replacement");
-                    attached.Dispose();
-                    attached = null;
-                }
-
-                if (attached == null)
-                {
-                    foreach (Process candidate in Process.GetProcessesByName(processName))
-                    {
-                        try
-                        {
-                            if (attached != null || candidate.HasExited) continue;
-                            DateTime createdUtc = candidate.StartTime.ToUniversalTime();
-                            if (createdUtc < startUtc ||
-                                !string.Equals(candidate.MainModule?.FileName, executablePath, StringComparison.OrdinalIgnoreCase) ||
-                                !attempted.Add((candidate.Id, createdUtc.Ticks)) || !isCurrentLaunch()) continue;
-                            try
-                            {
-                                startHost(candidate.Id, createdUtc.Ticks);
-                                attached = candidate;
-                                log($"FMM_HOST_DISPATCHED gamePid={candidate.Id} starterPid={starterPid}");
-                            }
-                            catch (Exception error)
-                            {
-                                log($"FMM_HOST_FAILED gamePid={candidate.Id}: {error.Message}");
-                            }
-                        }
-                        catch (InvalidOperationException) { /* Process exited during inspection. */ }
-                        catch (Win32Exception) { /* Its image path is temporarily unavailable. */ }
-                        finally
-                        {
-                            if (candidate != attached) candidate.Dispose();
-                        }
-                    }
-                }
-
-                await Task.Delay(200).ConfigureAwait(false);
+                log($"FMM_MOD_BUILD_CHANGED starterPid={starterPid}; stopped waiting for the old build");
+                return;
             }
 
-            if (isCurrentLaunch() && attached == null)
-                log($"FMM_TRACK_TIMEOUT starterPid={starterPid}; no matching game process remained");
+            var candidates = Process.GetProcessesByName(processName);
+            try
+            {
+                HashSet<(int Pid, long StartTicks)> owners = null;
+                foreach (Process candidate in candidates)
+                {
+                    DateTime createdUtc;
+                    try
+                    {
+                        if (candidate.HasExited) continue;
+                        createdUtc = candidate.StartTime.ToUniversalTime();
+                        if (createdUtc < startUtc || !string.Equals(candidate.MainModule?.FileName,
+                            executablePath, StringComparison.OrdinalIgnoreCase)) continue;
+                    }
+                    catch (InvalidOperationException) { continue; }
+                    catch (Win32Exception) { continue; }
+
+                    owners ??= modFiles.GetUsingProcesses();
+                    if (!owners.Contains((candidate.Id, createdUtc.Ticks)) || candidate.HasExited) continue;
+                    if (!isCurrentLaunch() || !modFiles.IsCurrentBuild()) break;
+
+                    log($"FMM_MOD_FILES_CONFIRMED gamePid={candidate.Id} starterPid={starterPid}");
+                    startHost(candidate.Id, createdUtc.Ticks);
+                    log($"FMM_HOST_DISPATCHED gamePid={candidate.Id} starterPid={starterPid}");
+                    return;
+                }
+            }
+            finally
+            {
+                foreach (Process candidate in candidates)
+                    candidate.Dispose();
+            }
+
+            await Task.Delay(500).ConfigureAwait(false);
         }
-        finally { attached?.Dispose(); }
+        log($"FMM_WAIT_SUPERSEDED starterPid={starterPid}");
     }
 
     private static void StartGameHost(int gamePid, long startTicks)

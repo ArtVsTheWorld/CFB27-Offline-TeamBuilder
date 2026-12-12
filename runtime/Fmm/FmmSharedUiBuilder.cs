@@ -27,9 +27,10 @@ internal static class FmmSharedUiBuilder
     private const string WorkPrefix = "otb-shared-ui-";
 
     internal static async Task<string[]> BuildAsync(GameSession session, EbxAccess ebx, ModPackage teamBuilder,
-        IReadOnlyList<ModPackage> others, string output, ModPackageInfo info, CancellationToken token)
+        IReadOnlyList<ModPackage> active, string output, ModPackageInfo info, CancellationToken token)
     {
         long gameBuild = FmmArtworkRefresh.SupportedGameBuild;
+        var others = active.Where(mod => mod != teamBuilder).ToArray();
         // Start with the highest-priority other mod editing each menu. Put
         // TeamBuilder last for the lookup so its stock edits cannot mask donors.
         var order = ModLoadOrder.Analyze(session.GameDatabase, others.Append(teamBuilder).ToArray(), true, gameBuild);
@@ -71,6 +72,12 @@ internal static class FmmSharedUiBuilder
 
         var patched = await PatchAsync(inputs, stock, token);
         if (patched.Count == 0) return Array.Empty<string>();
+        // FMM may choose a generated collector's manifest and payload chunks over
+        // lower-priority entries. Include the effective pack's existing files in
+        // that collector so the menu overlay cannot restore them to stock.
+        var packOrder = ModLoadOrder.Analyze(session.GameDatabase, active, true, gameBuild);
+        var pack = await ModMerger.CreateChangesAsync(session, ebx, packOrder, null, token);
+        var packChanges = pack.Changes.OfType<ChunkChange>().ToLookup(change => change.Id);
         var project = ModProject.CreateNew(new GameId(FmmArtworkRefresh.GameId));
         foreach (var collector in collectors.Values)
         {
@@ -78,13 +85,23 @@ internal static class FmmSharedUiBuilder
                 file.Name.Equals(pair.Key, StringComparison.OrdinalIgnoreCase)))
                 .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.OrdinalIgnoreCase);
             if (replacements.Count == 0) continue;
-            var entry = await LegacyFileImporter.ImportAsync(session, collector, null, replacements, token);
+            var collectorChunks = collector.Manifest.Files.Select(file => file.ChunkId)
+                .Append(collector.ManifestChunk).Distinct();
+            var existing = new ModEntry(collector.EntryName, ModEntryKind.LegacyFiles, collector.Asset.Name,
+                collector.Asset.Sha1, collectorChunks.SelectMany(id => packChanges[id]).Cast<ModChange>().ToArray(),
+                DateTimeOffset.UtcNow);
+            var expected = (await LegacyFileImporter.ReplacedFilesAsync(session, collector, existing, token))
+                .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.OrdinalIgnoreCase);
+            foreach (var pair in replacements)
+                expected[pair.Key] = pair.Value;
+
+            var entry = await LegacyFileImporter.ImportAsync(session, collector, existing, replacements, token);
             if (entry == null)
                 throw new InvalidDataException($"The patched menus did not produce a replacement in {collector.Asset.Name}.");
             var verified = await LegacyFileImporter.ReplacedFilesAsync(session, collector, entry, token);
-            if (verified.Count != replacements.Count || replacements.Any(pair =>
+            if (verified.Count != expected.Count || expected.Any(pair =>
                 !verified.TryGetValue(pair.Key, out byte[] actual) || !actual.AsSpan().SequenceEqual(pair.Value)))
-                throw new InvalidDataException($"FMM did not preserve the patched menus in {collector.Asset.Name}.");
+                throw new InvalidDataException($"FMM did not preserve the resolved files in {collector.Asset.Name}.");
             project.Set(entry);
         }
         await ModPackageExporter.ExportAsync(session, ebx, project, info, output, null, token);

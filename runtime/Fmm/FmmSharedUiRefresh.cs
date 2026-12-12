@@ -21,7 +21,7 @@ internal static class FmmSharedUiRefresh
 {
     internal const string FileName = "TeamBuilderSharedUi-Auto.mod";
     private const string Title = "Offline TeamBuilder Shared UI (Automatic)";
-    private const string Recipe = PluginIdentity.Version + "-fmm.1";
+    private const string Recipe = PluginIdentity.Version + "-fmm.2";
     private sealed record State(string Source, string Package, string[] Menus);
 
     internal static void OnManagerStartup()
@@ -89,9 +89,9 @@ internal static class FmmSharedUiRefresh
         var packages = new List<ModPackage>();
         try
         {
-            foreach (var source in others)
-                packages.Add(ModPackage.Open(library.PathOf(source)));
-            using var teamBuilder = ModPackage.Open(library.PathOf(baseMod));
+            foreach (string source in sources)
+                packages.Add(ModPackage.Open(source));
+            var teamBuilder = packages[Array.IndexOf(sources, library.PathOf(baseMod))];
             string installedVersion = teamBuilder.Info.Version;
             if (teamBuilder.Info.Name != "Offline TeamBuilder" || teamBuilder.Info.Author != PluginIdentity.Authors ||
                 (installedVersion != PluginIdentity.Version &&

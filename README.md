@@ -7,7 +7,7 @@ pregame artwork per school.
 ## Download
 
 [Offline TeamBuilder 2.4.15](https://github.com/ArtVsTheWorld/CFB27-Offline-TeamBuilder/releases/tag/v2.4.15)
-supports College Football 27 build 4343401 through Football Mod Manager 0.1.726, 0.1.736, and 0.1.739.
+supports College Football 27 build 4343401. The latest update was tested with Football Mod Manager 0.1.752.
 The FMM player ZIP includes the manager plugin, the base mod and the artwork guide.
 
 1. Close the game and FMM. Copy the included `Plugins/OfflineTeamBuilder`
@@ -18,7 +18,7 @@ The FMM player ZIP includes the manager plugin, the base mod and the artwork gui
    your offline Dynasty.
 
 [Full install instructions](runtime/Fmm/USER-README.md) ·
-[Illustrated artwork guide](dist/v2.4.14/Offline-TeamBuilder-Custom-Artwork-Guide.pdf) ·
+[FMM artwork guide](https://github.com/ArtVsTheWorld/CFB27-Offline-TeamBuilder/releases/tag/v2.4.15) ·
 [2.4.14 and earlier downloads](https://github.com/ArtVsTheWorld/CFB27-Offline-TeamBuilder/releases)
 
 ## Support and development
